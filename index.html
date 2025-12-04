@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>California Cat Life Dashboard</title>
+
+  <!-- Quicksand font -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>California Cat Life Dashboard 🐾</h1>
+      <p>
+        Exploring how <strong>city size</strong>, <strong>green space</strong>, and the
+        <strong>vet industry</strong> might shape an imaginary cat’s lifestyle.
+      </p>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="tab-cities">🐱 Cities & Happiness</button>
+      <button class="tab-button" data-tab="tab-parks">🌲 Park Forest</button>
+      <button class="tab-button" data-tab="tab-vets">🏥 Vet Industry</button>
+    </nav>
+
+    <!-- TAB 1: Cities -->
+    <section id="tab-cities" class="tab-panel active">
+      <div class="card-row">
+        <div class="card">
+          <h2>Cat County Grid 🐱</h2>
+          <p class="card-sub">
+            Each pastel circle is a California place. Bigger = more people.
+            Click a cat bubble to see how “happy” its life looks.
+          </p>
+          <div id="cityGrid" class="viz"></div>
+        </div>
+
+        <div class="card">
+          <h2>Cat Happiness Meter 💖</h2>
+          <p class="card-sub">
+            Happiness is based on simple population groups (small, mid, mega).
+            This is more about storytelling than real statistics.
+          </p>
+          <div id="catMeter" class="viz meter-viz"></div>
+          <p id="catMeterText" class="meter-text">
+            Tap a county cat to see its score.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Parks -->
+    <section id="tab-parks" class="tab-panel">
+      <div class="card wide">
+        <h2>Little Forest of Parks 🌳</h2>
+        <p class="card-sub">
+          The tallest bars are the largest California park units (by area) from your
+          <code>parkboundaries.csv</code>. More bar + more tree icons =
+          more room for cats to roam.
+        </p>
+        <div id="parkForest" class="viz"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Vets -->
+    <section id="tab-vets" class="tab-panel">
+      <div class="card wide">
+        <h2>Vet Establishments by Size 🏥</h2>
+        <p class="card-sub">
+          Using <code>vets.csv</code>, this shows how many veterinary establishments
+          there are in California by employment size. It’s like a “workforce profile”
+          for the cat-care industry.
+        </p>
+        <div id="vetBars" class="viz"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Data: ACS places, CA park boundaries, and vet industry table you provided.</p>
+    </footer>
+  </div>
+
+  <!-- D3 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
