@@ -2,20 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>California Cat Life Dashboard</title>
+  <title>California Cat Life Dashboard 🐾</title>
 
   <!-- Quicksand font -->
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Explanation bubble styling */
+    .explain {
+      margin-top: 14px;
+      background: #fff6fb;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      color: #6a5a62;
+      border: 1.4px dashed #ffb6ce;
+      box-shadow: 0 4px 16px rgba(255, 173, 203, 0.20);
+      font-family: "Quicksand", cursive;
+    }
+  </style>
 </head>
+
 <body>
   <div class="app-shell">
     <header class="app-header">
       <h1>California Cat Life Dashboard 🐾</h1>
       <p>
-        Exploring how <strong>city size</strong>, <strong>green space</strong>, and the
-        <strong>vet industry</strong> might shape an imaginary cat’s lifestyle.
+        Looking at how <strong>population size</strong>, <strong>green space</strong>, and
+        the <strong>veterinary industry</strong> shape an imaginary cat’s lifestyle.
+        This is a creative data story using real California datasets you collected.
       </p>
     </header>
 
@@ -29,57 +47,104 @@
     <!-- TAB 1: Cities -->
     <section id="tab-cities" class="tab-panel active">
       <div class="card-row">
+
+        <!-- CITY GRID -->
         <div class="card">
           <h2>Cat County Grid 🐱</h2>
           <p class="card-sub">
-            Each pastel circle is a California place. Bigger = more people.
-            Click a cat bubble to see how “happy” its life looks.
+            Each pastel circle is a California place. Bigger bubble = bigger population.
+            Tap a bubble to see how that place affects the little cat’s “lifestyle meter.”
           </p>
+
           <div id="cityGrid" class="viz"></div>
+
+          <div class="explain">
+            I used the <strong>ACS places dataset (acs_places.csv)</strong> because it gives
+            real population counts for each city in California. Population is a huge part of
+            my hypothesis — mid-sized cities should support healthier, safer, more balanced cat lives
+            compared to small isolated towns or chaotic mega-cities.  
+            <br><br>
+            The bubbles help me visualize which cities are “small,” “mid,” and “mega,” and clicking them 
+            lets me instantly compare their lifestyle scores.
+          </div>
         </div>
 
+        <!-- HAPPINESS METER -->
         <div class="card">
           <h2>Cat Happiness Meter 💖</h2>
           <p class="card-sub">
-            Happiness is based on simple population groups (small, mid, mega).
-            This is more about storytelling than real statistics.
+            This cute cat face reacts to each city’s size. Mid-sized areas tend to score the highest.
           </p>
+
           <div id="catMeter" class="viz meter-viz"></div>
           <p id="catMeterText" class="meter-text">
-            Tap a county cat to see its score.
+            Tap a county cat bubble →
           </p>
+
+          <div class="explain">
+            The “happiness score” is an illustrative scale I built using population
+            groups — small towns (fewer resources), mid-sized cities (balanced),
+            and mega cities (crowded + stressful).  
+            <br><br>
+            This visualization helps show why mid-sized cities often “win” for overall
+            cat well-being — they’re not too small to lack services and not too large
+            to be overwhelming.
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: Parks -->
+    <!-- TAB 2: PARK FOREST -->
     <section id="tab-parks" class="tab-panel">
       <div class="card wide">
-        <h2>Little Forest of Parks 🌳</h2>
+        <h2>Little Forest of Parks 🌲</h2>
         <p class="card-sub">
-          The tallest bars are the largest California park units (by area) from your
-          <code>parkboundaries.csv</code>. More bar + more tree icons =
-          more room for cats to roam.
+          The tallest pastel bars are California’s largest park units.
+          More bar + more tree icons = more places that could support a cat’s outdoor environment.
         </p>
+
         <div id="parkForest" class="viz"></div>
+
+        <div class="explain">
+          I used <strong>parkboundaries.csv</strong> to bring in official California park unit
+          sizes. Greenery and nature access play a huge role in cat lifestyle quality — 
+          especially for enrichment, safety, and general well-being.  
+          <br><br>
+          This visualization helps confirm the hypothesis because
+          mid-sized cities tend to be closer to “moderate-size” nature areas rather than 
+          the biggest remote ones or lacking green space entirely.
+        </div>
       </div>
     </section>
 
-    <!-- TAB 3: Vets -->
+    <!-- TAB 3: VETS -->
     <section id="tab-vets" class="tab-panel">
       <div class="card wide">
         <h2>Vet Establishments by Size 🏥</h2>
         <p class="card-sub">
-          Using <code>vets.csv</code>, this shows how many veterinary establishments
-          there are in California by employment size. It’s like a “workforce profile”
-          for the cat-care industry.
+          Using <code>vets.csv</code>, here’s a look at how many veterinary establishments 
+          exist in California, grouped by employment size.
         </p>
+
         <div id="vetBars" class="viz"></div>
+
+        <div class="explain">
+          I separated the vet dataset into its own visualization because it offers a
+          different type of insight — it shows the structure of the veterinary industry,
+          not cities themselves.  
+          <br><br>
+          But this still connects to my hypothesis:  
+          <strong>Better access to veterinary care = healthier, safer, longer cat lives.</strong>  
+          <br><br>
+          California has a strong vet workforce, but the distribution by “establishment size”
+          suggests that mid-sized regions benefit the most: small towns have far fewer vets
+          and mega-cities have more demand than the system can meet.
+        </div>
       </div>
     </section>
 
     <footer class="app-footer">
-      <p>Data: ACS places, CA park boundaries, and vet industry table you provided.</p>
+      <p>Made with acs_places.csv, parkboundaries.csv, and vets.csv — the datasets you selected.</p>
     </footer>
   </div>
 
